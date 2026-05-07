@@ -85,6 +85,18 @@ docker_in_docker build -f ./Dockerfile .
 - `/var/run/docker.sock` mounted into the current container
 - The current process must be running inside a Docker container started by the host daemon
 
+## Permissions and ownership
+
+When using the host Docker daemon through a mounted socket, filesystem access and file ownership are ultimately enforced on the **host**.
+
+In practice, this means bind-mounted files work best when the user inside the current container has the same UID/GID as the corresponding user on the host, or otherwise has compatible permissions.
+
+If the IDs do not match, the rewritten paths may still be correct, but the launched container can hit permission problems such as:
+
+- not being able to read or write mounted files
+- created files showing unexpected ownership on the host
+- group-based access not working as expected
+
 ## Limitations
 
 This is still a lightweight wrapper, not a full Docker CLI parser. In particular:
