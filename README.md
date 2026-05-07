@@ -85,18 +85,6 @@ docker_in_docker build -f ./Dockerfile .
 - `/var/run/docker.sock` mounted into the current container
 - The current process must be running inside a Docker container started by the host daemon
 
-## Sanity check of the implementation
-
-The original code had the right core idea, but a few behaviors did not match Docker semantics:
-
-- it rewrote `-w/--workdir`, which is a path **inside the child container**, not a host path
-- it rewrote `--tmpfs`, which also targets the child container namespace
-- it did not properly support `--mount=...` inline syntax
-- it did not handle `docker build` context and Dockerfile paths despite the package description claiming build support
-- `requirements.txt` incorrectly listed `json`, which is part of the Python standard library
-
-Those issues are fixed in this cleaned-up version.
-
 ## Limitations
 
 This is still a lightweight wrapper, not a full Docker CLI parser. In particular:
